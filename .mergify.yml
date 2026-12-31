@@ -1,0 +1,21 @@
+queue_rules:
+  - name: default
+    queue_conditions:
+      - base = main
+    merge_method: squash
+merge_queue:
+  max_parallel_checks: 5
+merge_protections:
+  - name: Continuous Integration
+    if:
+      - -base ~= ^functional/
+    success_conditions:
+      - check-success = all-greens
+  - name: Review Requirements
+    if:
+      - -base ~= ^functional/
+    success_conditions:
+      - "#approved-reviews-by >= 1"
+merge_protections_settings:
+  reporting_method: deployments
+  auto_merge_conditions: true
